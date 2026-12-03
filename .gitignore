@@ -1,0 +1,18 @@
+# Solidity
+contracts/lib/
+contracts/out/
+contracts/cache/
+contracts/broadcast/
+contracts/deployments/31337.json
+
+# Web
+web/node_modules/
+web/.next/
+web/next-env.d.ts
+
+# Secrets and local config
+.env
+.env.*
+!.env.example
+
+.DS_Store

@@ -1,0 +1,4 @@
+forge-std/=lib/forge-std/src/
+base-std/=lib/base-std/src/
+base-std-test/=lib/base-std/test/
+@openzeppelin/contracts/=lib/openzeppelin-contracts/contracts/

@@ -1,0 +1,44 @@
+{
+  "name": "helios-web",
+  "version": "0.1.0",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint .",
+    "typecheck": "next typegen && tsc --noEmit",
+    "test": "vitest run",
+    "e2e": "node e2e/run.mjs",
+    "abi": "node ../scripts/export-abi.mjs"
+  },
+  "dependencies": {
+    "@base-org/account": "2.6.0",
+    "@fontsource-variable/figtree": "5.3.0",
+    "@fontsource/big-shoulders-display": "5.3.0",
+    "@tanstack/react-query": "5.108.4",
+    "@x402/core": "^2.33.0",
+    "@x402/evm": "^2.33.0",
+    "@x402/extensions": "^2.33.0",
+    "@x402/svm": "^2.33.0",
+    "next": "16.4.6",
+    "ox": "1.9.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "server-only": "0.0.1",
+    "viem": "2.58.8",
+    "wagmi": "3.7.12"
+  },
+  "devDependencies": {
+    "@types/node": "22.20.7",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "eslint": "9.39.5",
+    "eslint-config-next": "16.4.6",
+    "playwright": "1.63.0",
+    "typescript": "5.9.3",
+    "vitest": "5.1.2"
+  }
+}
