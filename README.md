@@ -67,7 +67,7 @@ helios/
 │   ├── src/HeliosWalls.sol           the core: walls, positions, spoils accounting
 │   ├── src/interfaces/IHeliosWalls.sol
 │   ├── src/testnet/HeliosFaucet.sol  test-stock faucet (testnet only)
-│   ├── script/DeployTestnet.s.sol    walls + faucet + 4 B20 test stocks
+│   ├── script/DeployTestnet.s.sol    walls + faucet + 9 B20 test stocks
 │   ├── script/DeployMainnet.s.sol    walls only, two-step ownership
 │   ├── test/                         unit, fuzz, invariant and B20 integration tests
 │   ├── local-chain.sh                anvil --base + deploy + web env
@@ -140,7 +140,7 @@ npm run e2e                      # Playwright against a local Base chain
 The full guide is in [docs/DEPLOY.md](docs/DEPLOY.md). In short:
 
 ```bash
-# Base Sepolia (export BASE_SEPOLIA_RPC_URL first): walls, faucet and four test stocks (tNVDA, tTSLA, tAAPL, tGOOGL)
+# Base Sepolia (export BASE_SEPOLIA_RPC_URL first): walls, faucet and nine test stocks (tNVDA, tTSLA, tAAPL, tGOOGL, tAMZN, tMETA, tMSFT, tNFLX, tANT)
 cd contracts
 FOUNDRY_PROFILE=live forge script script/DeployTestnet.s.sol --rpc-url base_sepolia \
   --account deployer --sender <deployer address> --broadcast --slow

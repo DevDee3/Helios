@@ -13,7 +13,7 @@ import {StdPrecompiles} from "base-std/StdPrecompiles.sol";
 import {HeliosWalls} from "../src/HeliosWalls.sol";
 import {HeliosFaucet} from "../src/testnet/HeliosFaucet.sol";
 
-/// @notice Base Sepolia (or local `anvil --base`) deployment: walls, faucet and four B20 test stocks.
+/// @notice Base Sepolia (or local `anvil --base`) deployment: walls, faucet and nine B20 test stocks.
 /// @dev Needs base-forge so the B20 precompiles exist during simulation:
 ///      FOUNDRY_PROFILE=live base-forge script script/DeployTestnet.s.sol --rpc-url base_sepolia \
 ///        --account deployer --sender <deployer address> --broadcast --slow
@@ -30,8 +30,18 @@ contract DeployTestnet is Script {
             "B20 asset tokens are not active on this chain"
         );
 
-        string[4] memory tickers = ["tNVDA", "tTSLA", "tAAPL", "tGOOGL"];
-        string[4] memory names = ["Helios Test NVDA", "Helios Test TSLA", "Helios Test AAPL", "Helios Test GOOGL"];
+        string[9] memory tickers = ["tNVDA", "tTSLA", "tAAPL", "tGOOGL", "tAMZN", "tMETA", "tMSFT", "tNFLX", "tANT"];
+        string[9] memory names = [
+            "Helios Test NVDA",
+            "Helios Test TSLA",
+            "Helios Test AAPL",
+            "Helios Test GOOGL",
+            "Helios Test AMZN",
+            "Helios Test META",
+            "Helios Test MSFT",
+            "Helios Test NFLX",
+            "Helios Test ANT"
+        ];
         bytes32 saltBase = vm.envOr("TOKEN_SALT", bytes32("helios-v1"));
 
         vm.startBroadcast();

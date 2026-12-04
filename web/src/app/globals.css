@@ -1,19 +1,19 @@
 :root {
-  --sky: #10305c;
-  --sky-deep: #0a2145;
-  --sky-night: #061532;
-  --sky-lift: #1a4076;
-  --marble: #f1f4f8;
-  --haze: #b4c5e0;
-  --sun: #ffc64a;
-  --bronze: #d79a4a;
-  --bronze-light: #f3c27a;
-  --bronze-dark: #7d4c1c;
-  --ember: #ff7a68;
-  --patina: #66d1b5;
-  --line: rgba(180, 197, 224, 0.18);
-  --line-strong: rgba(180, 197, 224, 0.34);
-  --glass: linear-gradient(180deg, rgba(255, 255, 255, 0.075), rgba(255, 255, 255, 0.025));
+  --sky: #132d52;
+  --sky-deep: #091a31;
+  --sky-night: #071321;
+  --sky-lift: #1b426b;
+  --marble: #f4f7fb;
+  --haze: #a8b9cf;
+  --sun: #f4b942;
+  --bronze: #c8873f;
+  --bronze-light: #edbd72;
+  --bronze-dark: #70451e;
+  --ember: #f27c68;
+  --patina: #5bc7aa;
+  --line: rgba(168, 185, 207, 0.16);
+  --line-strong: rgba(168, 185, 207, 0.3);
+  --glass: linear-gradient(180deg, rgba(24, 49, 78, 0.78), rgba(13, 30, 51, 0.7));
   --display: "Big Shoulders Display", "Arial Narrow", sans-serif;
   --body: "Figtree Variable", system-ui, sans-serif;
   color-scheme: dark;
@@ -38,10 +38,9 @@ body::after {
   z-index: -2;
   pointer-events: none;
   background:
-    radial-gradient(900px 520px at 78% 4%, rgba(255, 198, 74, 0.2), transparent 65%),
-    radial-gradient(1100px 700px at 8% 0%, rgba(86, 130, 215, 0.28), transparent 70%),
-    radial-gradient(1400px 500px at 50% 112%, rgba(255, 150, 90, 0.2), transparent 70%),
-    linear-gradient(180deg, #071a3a 0%, #0d2b57 48%, #123768 100%);
+    radial-gradient(760px 480px at 85% -8%, rgba(244, 185, 66, 0.11), transparent 68%),
+    radial-gradient(980px 620px at 0% 0%, rgba(47, 101, 157, 0.22), transparent 70%),
+    linear-gradient(180deg, #081a30 0%, #0b223b 52%, #102d4b 100%);
 }
 body::before {
   content: "";
@@ -49,7 +48,7 @@ body::before {
   inset: 0;
   z-index: -1;
   pointer-events: none;
-  opacity: 0.5;
+  opacity: 0.24;
   background-image:
     radial-gradient(1px 1px at 12% 18%, #fff, transparent),
     radial-gradient(1px 1px at 33% 8%, #fff, transparent),
@@ -356,4 +355,48 @@ legend { font-weight: 650; padding: 0; margin-bottom: 10px; }
 @keyframes note-in { from { opacity: 0; transform: translateY(-4px); } }
 @media (prefers-reduced-motion: reduce) {
   .page-enter, .shield, .skeleton, .txnote { animation: none; }
+}
+
+/* ---------- visual polish */
+.site-header {
+  background: rgba(7, 19, 33, 0.84);
+  border-bottom-color: rgba(168, 185, 207, 0.12);
+}
+.brand { letter-spacing: 0.015em; }
+.brand svg { filter: drop-shadow(0 0 8px rgba(244, 185, 66, 0.32)); }
+.header nav a { color: #b9c8da; }
+.network { color: #b9c8da; background: rgba(255, 255, 255, 0.035); }
+.network-live { color: var(--patina); border-color: rgba(91, 199, 170, 0.55); }
+
+.hero { padding-block: 56px 28px; }
+.hero h1 {
+  letter-spacing: -0.025em;
+  text-shadow: 0 8px 32px rgba(0, 0, 0, 0.28);
+}
+.hero p, .raise-page > p { color: #c5d3e4; }
+.hero-figure::before { background: radial-gradient(closest-side, rgba(244, 185, 66, 0.2), rgba(52, 132, 146, 0.08) 58%, transparent); }
+.hero-stats { border-top-color: rgba(168, 185, 207, 0.2); }
+.hero-stats dd { color: #f7fafc; }
+.hero-stats dt { color: #9eb1c8; }
+
+.panel, .panel-flat, .war, .wall-card, .steps li, .sunarc, .raise, .raise-preview, .wall-field {
+  border-color: rgba(168, 185, 207, 0.18);
+  box-shadow: 0 24px 60px -34px rgba(0, 0, 0, 0.72), inset 0 1px 0 rgba(255, 255, 255, 0.045);
+}
+.panel:hover, .wall-card:hover { border-color: rgba(244, 185, 66, 0.42); }
+.wall-card::before { background: radial-gradient(260px 200px at 50% 34%, rgba(91, 199, 170, 0.09), transparent 70%); }
+.wall-card:hover { box-shadow: 0 30px 60px -28px rgba(0, 0, 0, 0.8), 0 0 0 1px rgba(244, 185, 66, 0.14); }
+.wall-field, .raise-preview { background: radial-gradient(closest-side at 50% 42%, rgba(244, 185, 66, 0.13), rgba(54, 135, 145, 0.05) 70%, transparent), var(--glass); }
+
+.button { border-radius: 10px; }
+.button-quiet { color: #dce6f2; background: rgba(255, 255, 255, 0.055); }
+.filters button[aria-pressed="true"] { background: #e7eef6; }
+.war button[aria-pressed="true"] { border-color: rgba(244, 185, 66, 0.65); background: rgba(244, 185, 66, 0.075); }
+.war-up { background: linear-gradient(180deg, #e8bd63, #bb7b36 70%, #8e5929); }
+.war-down { background: repeating-linear-gradient(115deg, var(--ember) 0 4px, transparent 4px 7px); opacity: 0.8; }
+.steps p { color: #bdccde; }
+.steps h3::before { background: linear-gradient(135deg, #f7d995, #c8873f 58%, #70451e); }
+
+@media (max-width: 860px) {
+  .hero { padding-top: 32px; }
 }

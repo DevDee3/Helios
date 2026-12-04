@@ -29,7 +29,7 @@ FOUNDRY_PROFILE=live forge script script/DeployTestnet.s.sol --rpc-url base_sepo
   --account deployer --sender <deployer address> --broadcast --slow
 ```
 
-This deploys `HeliosWalls`, `HeliosFaucet` and four B20 test stocks (tNVDA, tTSLA, tAAPL, tGOOGL), lists them, and writes `contracts/deployments/84532.json`.
+This deploys `HeliosWalls`, `HeliosFaucet` and nine B20 test stocks (tNVDA, tTSLA, tAAPL, tGOOGL, tAMZN, tMETA, tMSFT, tNFLX, tANT), lists them, and writes `contracts/deployments/84532.json`.
 
 ## 3. Point the app at it
 
