@@ -87,6 +87,7 @@ code { overflow-wrap: anywhere; color: var(--sun); }
 .brand { display: flex; align-items: center; gap: 10px; font: 800 1.9rem/1 var(--display); letter-spacing: 0.01em; text-decoration: none; }
 .brand svg { filter: drop-shadow(0 0 10px rgba(255, 198, 74, 0.5)); }
 .header nav { display: flex; gap: 6px; margin-right: auto; }
+.header > .connect { margin-left: auto; }
 .header nav a { text-decoration: none; color: var(--haze); padding: 8px 14px; border-radius: 99px; transition: background 0.15s, color 0.15s; }
 .header nav a:hover { color: var(--marble); background: rgba(255, 255, 255, 0.07); }
 .network { font-size: 0.85rem; color: var(--haze); border: 1px solid var(--line-strong); border-radius: 99px; padding: 3px 12px; background: rgba(255, 255, 255, 0.04); }
@@ -388,6 +389,11 @@ legend { font-weight: 650; padding: 0; margin-bottom: 10px; }
 .wall-card:hover { box-shadow: 0 30px 60px -28px rgba(0, 0, 0, 0.8), 0 0 0 1px rgba(244, 185, 66, 0.14); }
 .wall-field, .raise-preview { background: radial-gradient(closest-side at 50% 42%, rgba(244, 185, 66, 0.13), rgba(54, 135, 145, 0.05) 70%, transparent), var(--glass); }
 
+html, body { overflow-x: clip; }
+main > section, .section-head, .war, .walls, .wall-card { min-width: 0; max-width: 100%; }
+.war { margin-bottom: 42px; }
+.empty { padding-block: 20px; }
+
 .button { border-radius: 10px; }
 .button-quiet { color: #dce6f2; background: rgba(255, 255, 255, 0.055); }
 .filters button[aria-pressed="true"] { background: #e7eef6; }
@@ -399,4 +405,21 @@ legend { font-weight: 650; padding: 0; margin-bottom: 10px; }
 
 @media (max-width: 860px) {
   .hero { padding-top: 32px; }
+}
+
+@media (max-width: 520px) {
+  main { min-width: 0; }
+
+  /* Keep the ticker inside the viewport when its stats wrap below the bar. */
+  .war { padding: 6px; border-radius: 16px; }
+  .war li, .war button { min-width: 0; }
+  .war button { padding: 11px 10px; gap: 4px 10px; }
+  .war button > * { min-width: 0; }
+  .war button > span:not(.war-bar) { overflow-wrap: anywhere; }
+
+  /* Filters become a full-width control instead of pushing the page sideways. */
+  .section-head { align-items: stretch; gap: 10px; margin-bottom: 12px; }
+  .section-head h2 { margin-bottom: 2px; }
+  .filters { width: 100%; border-radius: 16px; gap: 3px; padding: 3px; }
+  .filters button { flex: 1 1 auto; min-width: 0; padding: 7px 8px; font-size: 0.86rem; }
 }

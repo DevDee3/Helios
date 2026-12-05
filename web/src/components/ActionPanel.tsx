@@ -10,7 +10,6 @@ import { formatAmount, parseAmount, percent } from "@/lib/format";
 import { useBalance, useChainActions, useTx } from "@/lib/hooks";
 import type { TokenMeta, WallData } from "@/lib/reads";
 import { Standing, phaseOf, tally } from "@/lib/wall";
-import { ConnectButton } from "./ConnectButton";
 import { FaucetButton } from "./FaucetButton";
 import { ShareButton } from "./ShareButton";
 import { TxNote } from "./TxNote";
@@ -86,7 +85,6 @@ export function ActionPanel({ wall, token, now }: { wall: WallData; token: Token
       <>
         <h2>{phase === "recruiting" ? "Take your place" : "Are you in this wall?"}</h2>
         <p>Connect a wallet to {phase === "recruiting" ? "join" : "see your position"}.</p>
-        <ConnectButton />
       </>
     );
   } else if (standing === Standing.Holding && phase === "matured") {

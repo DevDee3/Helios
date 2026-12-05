@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { useConnect, useConnection, useConnectors, useDisconnect } from "wagmi";
 import { explain } from "@/lib/errors";
 import { shortAddress } from "@/lib/format";
+import { appKit } from "@/lib/wagmi";
 
 export function ConnectButton({ className = "button" }: { className?: string }) {
   const { address, status } = useConnection();
@@ -28,10 +29,16 @@ export function ConnectButton({ className = "button" }: { className?: string }) 
     };
   }, [open]);
 
-  // Once named wallets are discovered, the generic "Injected" entry is a duplicate.
-  const named = connectors.filter((c) => c.id !== "injected");
-  const options = named.some((c) => c.type === "injected") ? named : connectors;
   const connected = status === "connected";
+  const coinbase = connectors.find((connector) => connector.id === "coinbaseWallet");
+
+  const openWalletConnect = () => {
+    if (appKit) appKit.open({ view: "Connect", namespace: "eip155" });
+  };
+
+  const connectCoinbase = () => {
+    if (coinbase) connect.mutate({ connector: coinbase }, { onSuccess: () => setOpen(false) });
+  };
 
   return (
     <div className="connect" ref={root}>
@@ -45,16 +52,14 @@ export function ConnectButton({ className = "button" }: { className?: string }) 
               Disconnect
             </button>
           ) : (
-            options.map((connector) => (
-              <button
-                type="button"
-                key={connector.uid}
-                disabled={connect.isPending}
-                onClick={() => connect.mutate({ connector }, { onSuccess: () => setOpen(false) })}
-              >
-                {connector.name === "Injected" ? "Browser wallet" : connector.name}
+            <>
+              <button type="button" disabled={!appKit || connect.isPending} onClick={openWalletConnect}>
+                WalletConnect
               </button>
-            ))
+              <button type="button" disabled={!coinbase || connect.isPending} onClick={connectCoinbase}>
+                Coinbase Wallet
+              </button>
+            </>
           )}
           {connect.error && <p role="alert">{explain(connect.error)}</p>}
         </div>

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { useEffect, useState } from "react";
 import { shortAddress } from "@/lib/format";
 import { type Member, Standing, formation } from "@/lib/wall";
 import { emblemAt } from "./Emblem";
@@ -70,26 +71,35 @@ const RAYS = rays;
 const standingWord = ["", "holding", "broke ranks", "held to the end"];
 
 export function Phalanx({ roster, emblem, label, you, centre, wallId }: Props) {
-  const seats = formation(roster.length);
+  const [hydrated, setHydrated] = useState(false);
+  useEffect(() => setHydrated(true), []);
+
+  // Live query data and a reconnecting wallet can differ between SSR and the
+  // browser's first render. Keep that first SVG deterministic, then reveal the
+  // roster once hydration has completed.
+  const liveRoster = hydrated ? roster : [];
+  const liveWallId = hydrated ? wallId : undefined;
+  const liveCentre = hydrated ? centre : undefined;
+  const seats = formation(liveRoster.length);
   return (
-    <svg className="phalanx" viewBox="0 0 100 100" role={wallId ? "group" : "img"} aria-label={label}>
+    <svg className="phalanx" viewBox="0 0 100 100" role={liveWallId ? "group" : "img"} aria-label={hydrated ? label : "Formation"}>
       <circle cx="50" cy="50" r="30" fill="url(#hel-halo)" />
       <path d={RAYS} className="sun-rays" />
       <circle cx="50" cy="50" r="16.500" className="sun-ring" />
       <circle cx="50" cy="50" r="15.500" fill="url(#hel-sun)" />
-      {centre && (
+      {liveCentre && (
         <g className="sun-text" textAnchor="middle">
-          <text x="50" y="51" className="sun-value" textLength={centre.value.length > 8 ? 25 : undefined} lengthAdjust="spacingAndGlyphs">
-            {centre.value}
+          <text x="50" y="51" className="sun-value" textLength={liveCentre.value.length > 8 ? 25 : undefined} lengthAdjust="spacingAndGlyphs">
+            {liveCentre.value}
           </text>
           <text x="50" y="56.500" className="sun-caption">
-            {centre.caption}
+            {liveCentre.caption}
           </text>
         </g>
       )}
-      {roster.map((m, i) => {
+      {liveRoster.map((m, i) => {
         const seat = seats[i]!;
-        const mine = you?.toLowerCase() === m.member.toLowerCase();
+        const mine = hydrated && you?.toLowerCase() === m.member.toLowerCase();
         const description = `${mine ? "You" : shortAddress(m.member)}, ${standingWord[m.standing]}`;
         const body = (
           <g transform={`translate(${seat.x} ${seat.y}) scale(${seat.r / 10.6})`}>
@@ -98,8 +108,8 @@ export function Phalanx({ roster, emblem, label, you, centre, wallId }: Props) {
             <Shield standing={m.standing} emblem={emblem} index={i} />
           </g>
         );
-        return wallId ? (
-          <Link key={m.member} href={`/wall/${wallId}/member/${m.member}`} aria-label={description}>
+        return liveWallId ? (
+          <Link key={m.member} href={`/wall/${liveWallId}/member/${m.member}`} aria-label={description}>
             {body}
           </Link>
         ) : (

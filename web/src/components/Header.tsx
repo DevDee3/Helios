@@ -1,5 +1,4 @@
 import Link from "next/link";
-import { chain, isMainnet } from "@/lib/config";
 import { ConnectButton } from "./ConnectButton";
 
 export function Header() {
@@ -19,7 +18,6 @@ export function Header() {
           <Link href="/#walls">Walls</Link>
           <Link href="/raise">Raise a wall</Link>
         </nav>
-        <span className={isMainnet ? "network network-live" : "network"}>{isMainnet ? "Real tokens" : chain.name}</span>
         <ConnectButton />
       </header>
     </div>

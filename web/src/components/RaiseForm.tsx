@@ -9,7 +9,6 @@ import { wallsAbi } from "@/lib/abi";
 import { dataSuffix, wallsAddress } from "@/lib/config";
 import { formatAmount, formatDuration, parseAmount, percent } from "@/lib/format";
 import { useBalance, useChainActions, useSnapshot, useTx } from "@/lib/hooks";
-import { ConnectButton } from "./ConnectButton";
 import { EmblemIcon, emblems } from "./Emblem";
 import { FaucetButton } from "./FaucetButton";
 import { Phalanx } from "./Phalanx";
@@ -190,7 +189,7 @@ export function RaiseForm() {
           {balance === 0n && <FaucetButton />}
         </>
       ) : (
-        <ConnectButton />
+        <p className="hint">Connect your wallet from the top right to raise a wall.</p>
       )}
       <TxNote state={state} />
     </form>

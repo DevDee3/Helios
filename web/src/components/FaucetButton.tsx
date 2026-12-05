@@ -5,7 +5,6 @@ import { simulateContract, writeContract } from "wagmi/actions";
 import { faucetAbi } from "@/lib/abi";
 import { dataSuffix, faucetAddress, isLocal } from "@/lib/config";
 import { useChainActions, useTx } from "@/lib/hooks";
-import { ConnectButton } from "./ConnectButton";
 import { TxNote } from "./TxNote";
 
 export function FaucetButton() {
@@ -36,7 +35,7 @@ export function FaucetButton() {
           Get free test stocks
         </button>
       ) : (
-        <ConnectButton className="button button-quiet" />
+        <p className="hint">Connect your wallet from the top right to claim test stocks.</p>
       )}
       {!isLocal && (
         <p className="hint">
