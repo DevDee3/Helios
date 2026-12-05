@@ -75,6 +75,10 @@ export function Phalanx({ roster, emblem, label, you, centre, wallId }: Props) {
   const [displayEmblem, setDisplayEmblem] = useState(emblem);
   useEffect(() => setHydrated(true), []);
   useEffect(() => {
+    if (wallId === undefined) {
+      setDisplayEmblem(emblem);
+      return;
+    }
     const key = `helios:wall-emblem:${wallId?.toString() ?? "formation"}`;
     const previous = Number(sessionStorage.getItem(key));
     const choices = emblems.map((_, index) => index).filter((index) => index !== previous);
@@ -114,7 +118,7 @@ export function Phalanx({ roster, emblem, label, you, centre, wallId }: Props) {
           <g transform={`translate(${seat.x} ${seat.y}) scale(${seat.r / 10.6})`}>
             <title>{description}</title>
             {mine && <circle r="12.200" className="shield-you" />}
-            <Shield standing={m.standing} emblem={displayEmblem} index={i} />
+            <Shield standing={m.standing} emblem={wallId === undefined ? emblem : displayEmblem} index={i} />
           </g>
         );
         return liveWallId ? (
