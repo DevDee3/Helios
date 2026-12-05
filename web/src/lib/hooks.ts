@@ -15,7 +15,7 @@ const POLL = 5_000;
 export function useSnapshot() {
   const client = usePublicClient() as PublicClient;
   return useQuery({
-    queryKey: ["helios", "snapshot"],
+    queryKey: ["helios", "snapshot", chain.id, wallsAddress],
     queryFn: () => readSnapshot(client, wallsAddress!),
     enabled: !!wallsAddress,
     refetchInterval: POLL,
@@ -25,7 +25,7 @@ export function useSnapshot() {
 export function useWall(id: bigint) {
   const client = usePublicClient() as PublicClient;
   return useQuery({
-    queryKey: ["helios", "wall", id.toString()],
+    queryKey: ["helios", "wall", chain.id, wallsAddress, id.toString()],
     queryFn: async () => {
       const wall = await readWall(client, wallsAddress!, id);
       return { wall, token: await readToken(client, wall.token) };

@@ -30,7 +30,12 @@ export function ConnectButton({ className = "button" }: { className?: string }) 
   }, [open]);
 
   const connected = status === "connected";
-  const coinbase = connectors.find((connector) => connector.id === "coinbaseWallet");
+  // @wagmi/connectors exposes this connector as `coinbaseWalletSDK` at runtime
+  // (its connector type remains `coinbaseWallet`). Match both forms so the
+  // option is available and the SDK can handle extension/mobile handoff.
+  const coinbase = connectors.find(
+    (connector) => connector.id === "coinbaseWalletSDK" || connector.type === "coinbaseWallet",
+  );
 
   const openWalletConnect = () => {
     if (appKit) appKit.open({ view: "Connect", namespace: "eip155" });

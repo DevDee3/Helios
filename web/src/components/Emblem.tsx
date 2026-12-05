@@ -10,7 +10,11 @@ export const emblems = [
   { name: "Eye", path: "M-9 0Q0-9 9 0 0 9-9 0zM0-3a3 3 0 100 6 3 3 0 100-6z" },
 ] as const;
 
-export const emblemAt = (index: number) => emblems[index % emblems.length]!;
+/** Resolve an on-chain emblem index to a stable, valid local device. */
+export const emblemAt = (index: number) => {
+  const normalized = ((Math.trunc(index) % emblems.length) + emblems.length) % emblems.length;
+  return emblems[normalized]!;
+};
 
 export function EmblemIcon({ index, size = 20 }: { index: number; size?: number }) {
   return (
