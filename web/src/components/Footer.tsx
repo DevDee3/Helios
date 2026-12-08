@@ -14,17 +14,16 @@ export function Footer() {
         Not investment advice. Not affiliated with Base, Coinbase or any company whose ticker appears here. Tokenized
         stocks are not available to everyone; check the rules where you live.
       </p>
-      <p className="footer-links">
+      <nav className="footer-links" aria-label="Footer">
         <Link href="/brand">Brand</Link>
         <Link href="/privacy">Privacy</Link>
         <a href="https://github.com/devdee3/Helios" target="_blank" rel="noreferrer">GitHub</a>
-        <span>MIT licensed.</span>
         {explorer && wallsAddress && (
           <a href={`${explorer}/address/${wallsAddress}`} target="_blank" rel="noreferrer">
             View the walls contract
           </a>
         )}
-      </p>
+      </nav>
     </footer>
   );
 }
