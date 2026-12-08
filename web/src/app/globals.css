@@ -312,6 +312,22 @@ legend { font-weight: 650; padding: 0; margin-bottom: 10px; }
 
 .footer { border-top: 1px solid var(--line); padding-block: 28px 44px; color: var(--haze); font-size: 0.875rem; }
 .footer p { margin-bottom: 6px; max-width: 90ch; }
+.footer-links { display: flex; flex-wrap: wrap; gap: 8px 18px; align-items: center; }
+.footer-links a { color: var(--marble); }
+
+/* ---------- brand and policy pages */
+.content-page { max-width: 760px; margin-inline: auto; }
+.content-page .eyebrow { margin-bottom: 10px; color: var(--sun); font-size: 0.9rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; }
+.content-page h1 { margin-bottom: 18px; }
+.content-page .lead { color: #d6e1f2; font-size: 1.2rem; max-width: 52ch; }
+.content-page section { margin-top: 42px; }
+.content-page h2 { font-size: 2rem; }
+.content-page li + li { margin-top: 10px; }
+.content-page strong { color: var(--marble); }
+.content-actions { display: flex; flex-wrap: wrap; gap: 12px 24px; margin-top: 44px; }
+.content-actions a { color: var(--sun); font-weight: 650; }
+.legal-page { max-width: 780px; }
+.legal-note { margin-top: 44px; color: var(--haze); font-size: 0.92rem; }
 
 @media (max-width: 960px) {
   .raise-layout { grid-template-columns: 1fr; }
