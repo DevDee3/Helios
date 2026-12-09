@@ -21,6 +21,9 @@ const messages: Record<string, string> = {
 
 export function explain(error: unknown): string {
   if (error instanceof BaseError) {
+    if (/FAILED_TIMEOUT|relay.*timed out|transaction relay.*timeout/i.test(error.message)) {
+      return "Your wallet relay timed out. Reconnect your wallet and try again.";
+    }
     if (error.walk((e) => e instanceof UserRejectedRequestError)) return "Cancelled in your wallet.";
     const revert = error.walk((e) => e instanceof ContractFunctionRevertedError);
     if (revert instanceof ContractFunctionRevertedError) {
