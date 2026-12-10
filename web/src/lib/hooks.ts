@@ -157,9 +157,7 @@ export function useChainActions() {
 
       step("Approve the token in your wallet");
       const wallet = await getWalletClient(config);
-      await confirm(
-        await wallet.writeContract({ ...base, functionName: "approve", args: [wallsAddress!, amount], chain }),
-      );
+      await confirm(await wallet.writeContract({ ...base, functionName: "approve", args: [wallsAddress!, amount], chain }));
       return undefined;
     },
     [config, confirm],
