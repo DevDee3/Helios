@@ -6,7 +6,7 @@ import { type Address, parseEventLogs, stringToBytes } from "viem";
 import { useConfig, useConnection } from "wagmi";
 import { simulateContract, writeContract } from "wagmi/actions";
 import { wallsAbi } from "@/lib/abi";
-import { dataSuffix, wallsAddress } from "@/lib/config";
+import { wallsAddress } from "@/lib/config";
 import { formatAmount, formatDuration, parseAmount, percent } from "@/lib/format";
 import { useBalance, useChainActions, useSnapshot, useTx } from "@/lib/hooks";
 import { EmblemIcon, emblems } from "./Emblem";
@@ -110,7 +110,9 @@ export function RaiseForm() {
       const { request } = permit
         ? await simulateContract(config, { ...contract, functionName: "raiseWallWithPermit", args: [params, permit] })
         : await simulateContract(config, { ...contract, functionName: "raiseWall", args: [params] });
-      const hash = await writeContract(config, { ...(request as Parameters<typeof writeContract>[1]), dataSuffix });
+      // Keep wall creation as a plain wallet transaction so relay wallets can
+      // simulate and submit it without the optional ERC-8021 suffix.
+      const hash = await writeContract(config, request as Parameters<typeof writeContract>[1]);
       step("Raising your wall");
       const receipt = await confirm(hash);
       const [event] = parseEventLogs({ abi: wallsAbi, eventName: "WallRaised", logs: receipt.logs });
