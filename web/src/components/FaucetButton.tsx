@@ -3,7 +3,7 @@
 import { useConfig, useConnection } from "wagmi";
 import { simulateContract, writeContract } from "wagmi/actions";
 import { faucetAbi } from "@/lib/abi";
-import { dataSuffix, faucetAddress, isLocal } from "@/lib/config";
+import { faucetAddress, isLocal } from "@/lib/config";
 import { useChainActions, useTx } from "@/lib/hooks";
 import { TxNote } from "./TxNote";
 
@@ -22,7 +22,10 @@ export function FaucetButton() {
         functionName: "claim",
         account: address,
       });
-      const hash = await writeContract(config, { ...request, dataSuffix });
+      // Keep the faucet claim as a plain wallet transaction. The optional
+      // ERC-8021 builder suffix can cause relay-wallet simulations to reject
+      // this simple testnet claim even though the contract call succeeds.
+      const hash = await writeContract(config, request);
       step("Minting your test stocks");
       await confirm(hash);
       return "Test stocks are in your wallet.";
