@@ -158,6 +158,7 @@ export function HomeView() {
                       <span>{formatAmount(w.totalStaked, token.decimals, 2)} {token.symbol}</span>
                       <span>{percent(w.breakFeeBps)} to break</span>
                     </span>
+                    <span className="wall-cta">{phase === "recruiting" ? "View & join" : "View wall"}</span>
                   </Link>
                 </li>
               );

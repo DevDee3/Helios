@@ -68,6 +68,7 @@ h3 { font-size: 1.5rem; font-weight: 700; }
 p { margin: 0 0 1em; max-width: 62ch; }
 a { color: inherit; text-underline-offset: 0.2em; }
 main > section + section, .wall > section { margin-top: 96px; }
+#walls + section { margin-top: 128px; }
 code { overflow-wrap: anywhere; color: var(--sun); }
 :focus-visible { outline: 3px solid var(--sun); outline-offset: 3px; }
 
@@ -212,6 +213,7 @@ input[type="text"]:focus, input:not([type]):focus, input[inputmode]:focus { outl
 .walls-name span { color: var(--haze); font-size: 0.92rem; }
 .wall-meta { display: flex; gap: 8px; margin-top: 10px; position: relative; }
 .wall-meta span { font-size: 0.88rem; padding: 4px 12px; border-radius: 99px; background: rgba(4, 14, 34, 0.5); border: 1px solid var(--line); font-variant-numeric: tabular-nums; }
+.wall-cta { position: relative; margin-top: 12px; color: var(--sun); font-size: 0.92rem; font-weight: 700; }
 
 .phase { display: inline-block; font-size: 0.82rem; font-weight: 650; padding: 4px 12px; border-radius: 99px; border: 1px solid currentColor; margin-right: 10px; white-space: nowrap; }
 .phase-recruiting { color: var(--sun); background: rgba(255, 198, 74, 0.1); }

@@ -5,7 +5,7 @@ import { useState } from "react";
 import { useConfig, useConnection } from "wagmi";
 import { readContract, simulateContract, writeContract } from "wagmi/actions";
 import { wallsAbi } from "@/lib/abi";
-import { dataSuffix, wallsAddress } from "@/lib/config";
+import { wallsAddress } from "@/lib/config";
 import { formatAmount, parseAmount, percent } from "@/lib/format";
 import { useBalance, useChainActions, useTx } from "@/lib/hooks";
 import type { TokenMeta, WallData } from "@/lib/reads";
@@ -45,7 +45,7 @@ export function ActionPanel({ wall, token, now }: { wall: WallData; token: Token
       const { request } = permit
         ? await simulateContract(config, { ...contract, functionName: "joinWallWithPermit", args: [wall.id, amount!, permit], account: address })
         : await simulateContract(config, { ...contract, functionName: "joinWall", args: [wall.id, amount!], account: address });
-      const hash = await writeContract(config, { ...(request as Parameters<typeof writeContract>[1]), dataSuffix });
+      const hash = await writeContract(config, request as Parameters<typeof writeContract>[1]);
       step("Raising your shield");
       await confirm(hash);
       setInput("");
@@ -62,7 +62,7 @@ export function ActionPanel({ wall, token, now }: { wall: WallData; token: Token
   const breakRanks = (q: Quote) =>
     run(async (step) => {
       const { request } = await simulateContract(config, { ...contract, functionName: "breakRanks", args: [wall.id, q.payout], account: address });
-      const hash = await writeContract(config, { ...request, dataSuffix });
+      const hash = await writeContract(config, request);
       step("Breaking ranks");
       await confirm(hash);
       setQuote(undefined);
@@ -72,7 +72,7 @@ export function ActionPanel({ wall, token, now }: { wall: WallData; token: Token
   const withdraw = () =>
     run(async (step) => {
       const { request } = await simulateContract(config, { ...contract, functionName: "withdraw", args: [wall.id], account: address });
-      const hash = await writeContract(config, { ...request, dataSuffix });
+      const hash = await writeContract(config, request);
       step("Withdrawing");
       await confirm(hash);
       return "Withdrawn. You held the line.";
