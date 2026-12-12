@@ -1,4 +1,4 @@
-import type { Address, PublicClient } from "viem";
+import { parseAbiItem, type Address, type PublicClient } from "viem";
 import { wallsAbi } from "./abi";
 import { tokenAbi } from "./tokenAbi";
 import type { Member } from "./wall";
@@ -25,6 +25,33 @@ export interface WallData {
   balance: bigint;
   name: string;
   roster: Member[];
+}
+
+export async function readRaisedAt(client: PublicClient, walls: Address, wallId: bigint, deployBlock: bigint): Promise<number | undefined> {
+  const head = await client.getBlockNumber();
+  const event = parseAbiItem("event WallRaised(uint256 indexed wallId,address indexed captain,address indexed token,uint40 sealsAt,uint40 endsAt,uint16 breakFeeBps,uint128 minStake,uint8 emblem,string name)");
+  let logs: Awaited<ReturnType<PublicClient["getLogs"]>> | undefined;
+  try {
+    logs = await client.getLogs({ address: walls, event, args: { wallId }, fromBlock: deployBlock, toBlock: head });
+  } catch {
+    logs = undefined;
+  }
+  if (logs?.length === 0) logs = undefined;
+  if (logs === undefined) {
+    for (let i = 0; i < 40 && logs === undefined; i++) {
+      const toBlock = head - BigInt(i * 9_000);
+      const fromBlock = toBlock > deployBlock && toBlock >= 9_000n ? toBlock - 9_000n + 1n : deployBlock;
+      if (toBlock < deployBlock) break;
+      try {
+        const chunk = await client.getLogs({ address: walls, event, args: { wallId }, fromBlock, toBlock });
+        if (chunk.length > 0) logs = chunk;
+      } catch { /* keep scanning smaller windows */ }
+    }
+  }
+  const log = logs?.[0];
+  if (!log?.blockNumber) return undefined;
+  const block = await client.getBlock({ blockNumber: log.blockNumber });
+  return Number(block.timestamp);
 }
 
 const PAGE = 200n;

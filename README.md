@@ -19,6 +19,7 @@ Helios makes that commitment real instead of a tweet:
 - **Conviction has a price.** Saying "diamond hands" costs nothing. Locking into a wall and paying a fee to leave costs something.
 - **Weak hands fund strong hands.** The fee and forfeited spoils flow to the holders who stayed. Nobody needs a treasury or a token emission.
 - **Communities get a rallying object.** A wall has a name, a captain, a roster, an emblem and a countdown. Every shield on the roster is visible, and every broken one is too.
+- **Members can be known.** A wallet can sign an optional display name once and reuse it across walls; the wallet address remains visible beside it.
 
 ## How a wall works
 
@@ -157,6 +158,8 @@ The interface is built around the Greek phalanx. Each holder is a bronze shield 
 - **/raise** is the form to raise a wall.
 - **/wall/[id]** is the roster, a preview of what breaking costs you, and join, break and withdraw.
 - **/wall/[id]/member/[address]** is a shareable card for one holder.
+
+Display names are optional and signed by the wallet. In production they use the Upstash Redis REST variables described in [docs/DEPLOY.md](docs/DEPLOY.md); without a configured store the app continues to work with deterministic fallback names.
 
 Smart accounts and key-signing wallets both work. Key-signing wallets authorize the token with a single permit signature; smart wallets fall back to approve.
 

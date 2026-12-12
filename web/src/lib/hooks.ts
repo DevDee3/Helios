@@ -5,9 +5,9 @@ import { useCallback, useEffect, useState } from "react";
 import { type Address, type Hash, type PublicClient, parseSignature } from "viem";
 import { useConfig, usePublicClient } from "wagmi";
 import { getPublicClient, getWalletClient, signTypedData, switchChain, waitForTransactionReceipt, getConnection } from "wagmi/actions";
-import { chain, wallsAddress } from "./config";
+import { chain, deployBlock, wallsAddress } from "./config";
 import { explain } from "./errors";
-import { readSnapshot, readToken, readWall } from "./reads";
+import { readRaisedAt, readSnapshot, readToken, readWall } from "./reads";
 import { tokenAbi } from "./tokenAbi";
 
 const POLL = 5_000;
@@ -34,6 +34,31 @@ export function useWall(id: bigint) {
     refetchInterval: POLL,
   });
 }
+
+export function useRaisedAt(wallId: bigint) {
+  const client = usePublicClient() as PublicClient;
+  return useQuery({
+    queryKey: ["helios", "raisedAt", chain.id, wallsAddress, wallId.toString()],
+    queryFn: () => readRaisedAt(client, wallsAddress!, wallId, deployBlock),
+    enabled: !!wallsAddress,
+    staleTime: Infinity,
+  });
+}
+
+export function useNames(addresses: readonly string[]) {
+  const sorted = [...new Set(addresses.map((address) => address.toLowerCase()))].sort();
+  return useQuery({
+    queryKey: ["helios", "names", sorted],
+    queryFn: async () => {
+      if (!sorted.length) return { names: {}, enabled: false };
+      const response = await fetch(`/api/names?a=${sorted.join(",")}`, { cache: "no-store" });
+      if (!response.ok) throw new Error("Display names are temporarily unavailable.");
+      return response.json() as Promise<{ names: Record<string, string>; enabled: boolean }>;
+    },
+    refetchInterval: 15_000,
+  });
+}
+
 
 export function useBalance(token: Address | undefined, owner: Address | undefined) {
   const client = usePublicClient() as PublicClient;

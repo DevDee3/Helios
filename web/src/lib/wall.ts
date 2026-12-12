@@ -24,6 +24,16 @@ export function sunProgress({ sealsAt, endsAt }: Terms, now: number): number {
   return Math.min(1, Math.max(0, (now - sealsAt) / (endsAt - sealsAt)));
 }
 
+export function phaseProgress({ sealsAt, endsAt }: Terms, raisedAt: number | undefined, now: number): number {
+  if (now >= endsAt) return 1;
+  if (now < sealsAt) {
+    if (raisedAt === undefined || sealsAt <= raisedAt) return 0;
+    return Math.min(1, Math.max(0, (now - raisedAt) / (sealsAt - raisedAt)));
+  }
+  if (endsAt <= sealsAt) return 1;
+  return Math.min(1, Math.max(0, (now - sealsAt) / (endsAt - sealsAt)));
+}
+
 export interface Member {
   member: `0x${string}`;
   standing: number;

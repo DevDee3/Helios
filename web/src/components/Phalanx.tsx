@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { shortAddress } from "@/lib/format";
+import { displayName } from "@/lib/names";
 import { type Member, Standing, formation } from "@/lib/wall";
 import { emblemAt } from "./Emblem";
 
@@ -13,6 +14,7 @@ interface Props {
   centre?: { value: string; caption: string };
   /** When set, each shield links to that member's card. */
   wallId?: bigint;
+  names?: Record<string, string>;
 }
 
 const TAU = Math.PI * 2;
@@ -70,7 +72,7 @@ const RAYS = rays;
 
 const standingWord = ["", "holding", "broke ranks", "held to the end"];
 
-export function Phalanx({ roster, emblem, label, you, centre, wallId }: Props) {
+export function Phalanx({ roster, emblem, label, you, centre, wallId, names }: Props) {
   const [hydrated, setHydrated] = useState(false);
   useEffect(() => setHydrated(true), []);
 
@@ -100,7 +102,7 @@ export function Phalanx({ roster, emblem, label, you, centre, wallId }: Props) {
       {liveRoster.map((m, i) => {
         const seat = seats[i]!;
         const mine = hydrated && you?.toLowerCase() === m.member.toLowerCase();
-        const description = `${mine ? "You" : shortAddress(m.member)}, ${standingWord[m.standing]}`;
+        const description = `${mine ? "You" : displayName(names, m.member)} (${shortAddress(m.member)}), ${standingWord[m.standing]}`;
         const body = (
           <g transform={`translate(${seat.x} ${seat.y}) scale(${seat.r / 10.6})`}>
             <title>{description}</title>

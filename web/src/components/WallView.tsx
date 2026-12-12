@@ -5,7 +5,8 @@ import { useConnection } from "wagmi";
 import { wallsAddress } from "@/lib/config";
 import { explain } from "@/lib/errors";
 import { formatAmount, percent, shortAddress, toShares } from "@/lib/format";
-import { useChainNow, useWall } from "@/lib/hooks";
+import { useChainNow, useNames, useRaisedAt, useWall } from "@/lib/hooks";
+import { displayName } from "@/lib/names";
 import { Standing, phaseLabel, phaseOf, tally } from "@/lib/wall";
 import { ActionPanel } from "./ActionPanel";
 import { EmblemIcon } from "./Emblem";
@@ -13,6 +14,7 @@ import { NotConfigured } from "./NotConfigured";
 import { Phalanx } from "./Phalanx";
 import { ShareButton } from "./ShareButton";
 import { SunArc } from "./SunArc";
+import { SetName } from "./SetName";
 
 const word = ["", "Holding", "Broke ranks", "Held to the end"];
 const tone = ["", "", "loss", "gain"];
@@ -21,6 +23,8 @@ export function WallView({ id }: { id: string }) {
   const { data, error, isPending } = useWall(BigInt(id));
   const now = useChainNow();
   const { address } = useConnection();
+  const raisedAtQuery = useRaisedAt(BigInt(id));
+  const namesQuery = useNames(data?.wall.roster.map((member) => member.member) ?? []);
 
   if (!wallsAddress) return <NotConfigured />;
   if (error && !data) {
@@ -56,7 +60,7 @@ export function WallView({ id }: { id: string }) {
           <h1>{wall.name}</h1>
           <p>
             <span className={`phase phase-${phase}`}>{phaseLabel[phase]}</span>
-            A {token.symbol} wall raised by {shortAddress(wall.captain)}.
+            A {token.symbol} wall raised by {displayName(namesQuery.data?.names, wall.captain)} ({shortAddress(wall.captain)}).
           </p>
         </div>
       </header>
@@ -70,6 +74,7 @@ export function WallView({ id }: { id: string }) {
             you={address}
             label={`${counts.holding} holding, ${counts.broke} broken`}
             centre={{ value: show(spoils), caption: "spoils" }}
+            names={namesQuery.data?.names}
           />
           <p className="tally">
             <span>{counts.holding} holding</span>
@@ -79,8 +84,9 @@ export function WallView({ id }: { id: string }) {
         </div>
 
         <div className="wall-side">
-          <SunArc terms={wall} now={now} />
+          <SunArc terms={wall} now={now} raisedAt={raisedAtQuery.data} />
           <ActionPanel key={address} wall={wall} token={token} now={now} />
+          {address && wall.roster.some((member) => member.member.toLowerCase() === address.toLowerCase()) && <SetName address={address} wallId={wall.id} currentName={namesQuery.data?.names[address.toLowerCase()]} enabled={namesQuery.data?.enabled === true} prompt={!namesQuery.data?.names[address.toLowerCase()]} />}
           <dl className="facts">
             <div><dt>Locked</dt><dd>{show(wall.totalStaked)} {token.symbol}</dd></div>
             {token.multiplier !== 10n ** 18n && (
@@ -102,17 +108,16 @@ export function WallView({ id }: { id: string }) {
         <div className="table-scroll panel-flat">
           <table>
             <thead>
-              <tr><th scope="col">Member</th><th scope="col">Standing</th><th scope="col">Staked</th><th scope="col">Spoils or payout</th></tr>
+              <tr><th scope="col">Member</th><th scope="col">Address</th><th scope="col">Role</th><th scope="col">Standing</th><th scope="col">Staked</th><th scope="col">Spoils or payout</th></tr>
             </thead>
             <tbody>
               {wall.roster.map((m) => (
                 <tr key={m.member}>
                   <td>
-                    <Link href={`/wall/${wall.id}/member/${m.member}`}>
-                      {m.member === address ? "You" : shortAddress(m.member)}
-                    </Link>
-                    {m.member === wall.captain && <span className="hint"> captain</span>}
+                    <Link href={`/wall/${wall.id}/member/${m.member}`}>{displayName(namesQuery.data?.names, m.member)} {m.member.toLowerCase() === address?.toLowerCase() && <span className="you-tag">You</span>}</Link>
                   </td>
+                  <td className="address-cell" title={m.member}>{shortAddress(m.member)}</td>
+                  <td><span className="role-badge">{m.member.toLowerCase() === wall.captain.toLowerCase() ? "Captain" : "Member"}</span></td>
                   <td className={tone[m.standing]}>{word[m.standing]}</td>
                   <td>{show(m.stake)}</td>
                   <td>{m.standing === Standing.Holding ? `+${show(m.spoils)}` : `${show(m.payout)} paid out`}</td>

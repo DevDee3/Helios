@@ -6,7 +6,7 @@ import type { Address } from "viem";
 import { wallsAddress } from "@/lib/config";
 import { explain } from "@/lib/errors";
 import { formatAmount, formatDuration, percent } from "@/lib/format";
-import { useChainNow, useSnapshot } from "@/lib/hooks";
+import { useChainNow, useNames, useSnapshot } from "@/lib/hooks";
 import { type Member, Standing, phaseLabel, phaseOf, stockWar, tally } from "@/lib/wall";
 import { FaucetButton } from "./FaucetButton";
 import { NotConfigured } from "./NotConfigured";
@@ -29,6 +29,7 @@ export function HomeView() {
   const [stock, setStock] = useState<Address>();
 
   const walls = data?.walls ?? [];
+  const namesQuery = useNames(walls.flatMap((wall) => wall.roster.map((member) => member.member)));
   const featured = [...walls]
     .filter((w) => now !== undefined && phaseOf(w, now) !== "matured")
     .sort((a, b) => b.roster.length - a.roster.length)[0];
@@ -70,7 +71,7 @@ export function HomeView() {
         <figure className="hero-figure">
           {featured ? (
             <Link href={`/wall/${featured.id}`} aria-label={`Open ${featured.name}`}>
-              <Phalanx roster={featured.roster} emblem={featured.emblem} label={`Formation of ${featured.name}`} />
+              <Phalanx roster={featured.roster} emblem={featured.emblem} names={namesQuery.data?.names} label={`Formation of ${featured.name}`} />
             </Link>
           ) : (
             <Phalanx roster={example} emblem={0} label="Example formation with two broken shields" />
@@ -149,7 +150,7 @@ export function HomeView() {
                           ? `${formatDuration(w.endsAt - now)} left`
                           : "Term complete"}
                     </span>
-                    <Phalanx roster={w.roster} emblem={w.emblem} label="" />
+                    <Phalanx roster={w.roster} emblem={w.emblem} names={namesQuery.data?.names} label="" />
                     <span className="walls-name">
                       <strong>{w.name}</strong>
                       <span>{t.holding} holding, {t.broke} broken</span>

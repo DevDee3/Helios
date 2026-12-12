@@ -24,6 +24,7 @@ export const wallsAddress = address(process.env.NEXT_PUBLIC_WALLS_ADDRESS);
 export const faucetAddress = isMainnet ? undefined : address(process.env.NEXT_PUBLIC_FAUCET_ADDRESS);
 
 export const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
+export const deployBlock = BigInt(process.env.NEXT_PUBLIC_DEPLOY_BLOCK || 0);
 
 const builderCode = process.env.NEXT_PUBLIC_BUILDER_CODE?.trim();
 /** ERC-8021 attribution appended to calldata so Base can credit usage to this app. */

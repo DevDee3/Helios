@@ -40,7 +40,13 @@ node scripts/write-web-env.mjs contracts/deployments/84532.json https://sepolia.
 
 Then edit `web/.env.local`: set `NEXT_PUBLIC_BUILDER_CODE` and `NEXT_PUBLIC_SITE_URL`.
 
-## 4. Host the app (Next.js)
+## 4a. Optional display-name storage
+
+In the Vercel project, open **Storage → Marketplace**, add **Upstash Redis**, and connect it to the project. Vercel may expose the REST credentials as `UPSTASH_REDIS_REST_URL` and `UPSTASH_REDIS_REST_TOKEN`; older KV integrations use `KV_REST_API_URL` and `KV_REST_API_TOKEN`. The app accepts either pair. Confirm the variables are available to the deployment before redeploying.
+
+Names are optional. In development, or in production without the store, the UI uses deterministic fallback names; production hides the name editor until the store is configured. The rest of Helios continues to work without names.
+
+## 4b. Host the app (Next.js)
 
 Deploy `web/` to any Next.js host (for example Vercel). Set the `NEXT_PUBLIC_*` variables from `web/.env.example` in the host's settings. Run `npm run build` locally first.
 

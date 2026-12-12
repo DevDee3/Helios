@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { formation, phaseOf, stockWar, sunProgress, tally, Standing, type Member } from "@/lib/wall";
+import { formation, phaseOf, phaseProgress, stockWar, sunProgress, tally, Standing, type Member } from "@/lib/wall";
 import { formatAmount, parseAmount, toShares, formatDuration, percent, shortAddress } from "@/lib/format";
 import { parseMember, parseWallId } from "@/lib/params";
 
@@ -19,6 +19,18 @@ describe("phases", () => {
     expect(sunProgress(t, 150)).toBe(0.5);
     expect(sunProgress(t, 500)).toBe(1);
     expect(sunProgress({ sealsAt: 5, endsAt: 5 }, 5)).toBe(1);
+  });
+  it("follows recruiting and then resets for the hold term", () => {
+    const terms = { sealsAt: 200, endsAt: 400 };
+    expect(phaseProgress(terms, 100, 100)).toBe(0);
+    expect(phaseProgress(terms, 100, 150)).toBe(0.5);
+    expect(phaseProgress(terms, 100, 200)).toBe(0);
+    expect(phaseProgress(terms, 100, 300)).toBe(0.5);
+    expect(phaseProgress(terms, 100, 400)).toBe(1);
+    expect(phaseProgress(terms, undefined, 150)).toBe(0);
+    expect(phaseProgress({ sealsAt: 100, endsAt: 100 }, 50, 100)).toBe(1);
+    expect(phaseProgress(terms, 100, 0)).toBe(0);
+    expect(phaseProgress(terms, 100, 999)).toBe(1);
   });
 });
 
